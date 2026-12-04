@@ -736,3 +736,166 @@ a.link-card h3::after{ content:" \2192"; color:var(--rust); }
 @media (min-width:1141px){ .nav-toggle{ display:none; } }
 @media (max-width:480px){ .site-header .btn-rust{ padding:.7em 1em; font-size:.9rem; } .brand-tag{ display:none; } }
 @media (max-width:480px){ .header-actions .phone-link{ display:none; } .header-actions{ gap:10px; } .site-header .container{ gap:12px; } }
+
+/* =========================================================
+   December 2026 refresh: "best of both"
+   Light, airy body and header (from the original light site)
+   + navy hero, rust emergency CTAs and full content (from the
+   dark site). Overrides only; earlier rules stay as the base.
+   ========================================================= */
+:root{
+  --paper:      #F4F7FA;
+  --paper-dim:  #E9EFF4;
+  --sand:       #DCE4EB;
+  --card:       #FFFFFF;
+  --sky:        #E6F2F6;
+  --radius:     10px;
+  --shadow-sm:  0 1px 2px rgba(16,53,72,.06), 0 2px 8px rgba(16,53,72,.06);
+  --shadow-md:  0 4px 12px rgba(16,53,72,.08), 0 14px 34px rgba(16,53,72,.10);
+}
+body{ background:var(--paper); }
+section{ padding:72px 0; }
+.section-alt{ background:#fff; }
+.btn{ border-radius:8px; }
+.section-tag{
+  display:inline-block; text-transform:uppercase; letter-spacing:.08em; font-size:.78rem;
+  color:var(--teal); background:var(--sky); padding:5px 11px; border-radius:999px; margin-bottom:12px;
+}
+.cta-band .section-tag, .contact-section .section-tag{ background:rgba(255,255,255,.1); }
+
+/* ---- Header: light frosted bar (from the light site) ---- */
+.site-header{
+  background:rgba(255,255,255,.94);
+  -webkit-backdrop-filter:saturate(160%) blur(10px); backdrop-filter:saturate(160%) blur(10px);
+  color:var(--marine-2);
+  border-bottom:1px solid var(--sand);
+  box-shadow:0 2px 14px rgba(16,53,72,.06);
+}
+.brand, .brand-name{ color:var(--marine-2); }
+.brand-tag{ color:var(--teal); }
+.main-nav a{ color:var(--ink-soft); }
+.main-nav a:hover, .main-nav a[aria-current="page"], .nav-item.has-children.is-active > a{ color:var(--marine-2); border-color:var(--rust); }
+.phone-link{ color:var(--marine-2); }
+.phone-link svg{ color:var(--rust); }
+.nav-toggle{ color:var(--marine-2); border-color:var(--sand); }
+.nav-dropdown{ background:#fff; border:1px solid var(--sand); border-top:3px solid var(--rust); box-shadow:var(--shadow-md); }
+.nav-dropdown a{ color:var(--ink-soft); }
+.nav-dropdown a:hover{ background:var(--sky); color:var(--marine-2); }
+@media (max-width:1140px){
+  .main-nav{ background:#fff; border-bottom:1px solid var(--sand); box-shadow:var(--shadow-md); }
+  .main-nav > a, .nav-item.has-children{ border-bottom:1px solid var(--sand) !important; }
+  .nav-dropdown{ background:transparent; box-shadow:none; border:none; }
+}
+.emergency-bar{ background:linear-gradient(90deg,var(--rust-dark),var(--rust)); }
+
+/* ---- Hero: keep the navy, soften with a gradient ---- */
+.hero{
+  background:
+    radial-gradient(1200px 500px at 85% -10%, rgba(89,169,184,.28), transparent 60%),
+    linear-gradient(160deg, #123D52 0%, var(--marine) 45%, var(--marine-2) 100%);
+  padding:64px 0 76px;
+}
+.hero-photo{ border-radius:14px; box-shadow:0 20px 50px rgba(0,0,0,.35); }
+.stat{ border-radius:10px; }
+.badge{ background:rgba(255,255,255,.1); }
+
+/* ---- Cards: rounded, soft shadow (from the light site) ---- */
+.card, .step, .city-region, .callout, .job-facts, .topic-jump a, .table-wrap{
+  border-radius:var(--radius); box-shadow:var(--shadow-sm); border-color:var(--sand);
+}
+.card{ border-top:none; position:relative; overflow:hidden; transition:box-shadow .15s ease, transform .15s ease; }
+.card::before{ content:""; position:absolute; left:0; top:0; right:0; height:4px; background:linear-gradient(90deg,var(--teal),var(--teal-light)); }
+.card:hover{ box-shadow:var(--shadow-md); }
+a.link-card:hover{ transform:translateY(-3px); }
+.split-media.photo{ border-radius:14px; box-shadow:var(--shadow-md); border:none; }
+.step{ border-top:4px solid var(--rust); }
+.breadcrumbs{ background:#fff; border-bottom:1px solid var(--sand); }
+
+/* ---- Credential strip under the hero ---- */
+.cred-strip{ background:#fff; border-bottom:1px solid var(--sand); padding:22px 0; }
+.cred-list{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(5,1fr); gap:14px; }
+.cred-list li{
+  display:flex; align-items:center; gap:10px; font-weight:700; font-size:.88rem; color:var(--marine-2);
+  line-height:1.25;
+}
+.cred-list .ci{
+  flex:none; width:40px; height:40px; border-radius:10px; background:var(--sky); color:var(--teal);
+  display:flex; align-items:center; justify-content:center;
+}
+.cred-list small{ display:block; font-weight:500; color:var(--ink-soft); font-size:.78rem; }
+@media (max-width:980px){ .cred-list{ grid-template-columns:repeat(3,1fr); } }
+@media (max-width:620px){ .cred-list{ grid-template-columns:repeat(2,1fr); } }
+
+/* ---- Local hazard cards ---- */
+.hazard-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+@media (max-width:920px){ .hazard-grid{ grid-template-columns:repeat(2,1fr); } }
+@media (max-width:600px){ .hazard-grid{ grid-template-columns:1fr; } }
+.hazard{
+  background:#fff; border:1px solid var(--sand); border-radius:var(--radius); box-shadow:var(--shadow-sm);
+  padding:22px; display:flex; gap:14px;
+}
+.hazard .hi{
+  flex:none; width:46px; height:46px; border-radius:12px; background:#FBEDE9; color:var(--rust);
+  display:flex; align-items:center; justify-content:center;
+}
+.hazard h3{ margin-bottom:6px; font-size:1.05rem; }
+.hazard p{ margin:0; color:var(--ink-soft); font-size:.93rem; }
+.hazard .season{ display:block; font-size:.74rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--teal); margin-bottom:4px; }
+
+/* ---- "Why choose" icon tiles ---- */
+.why-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
+@media (max-width:980px){ .why-grid{ grid-template-columns:repeat(2,1fr); } }
+@media (max-width:540px){ .why-grid{ grid-template-columns:1fr; } }
+.why{
+  background:#fff; box-shadow:var(--shadow-sm); border:1px solid var(--sand); border-radius:var(--radius); padding:22px 20px;
+}
+.why .wi{
+  width:44px; height:44px; border-radius:50%; background:var(--marine); color:#fff;
+  display:flex; align-items:center; justify-content:center; margin-bottom:14px;
+}
+.why h3{ font-size:1rem; margin-bottom:6px; }
+.why p{ margin:0; color:var(--ink-soft); font-size:.9rem; }
+
+/* ---- CTA band and footer ---- */
+.cta-band{
+  background:linear-gradient(120deg, var(--rust-dark), var(--rust) 60%, #C9573C);
+}
+.site-footer{ background:var(--marine-2); }
+
+/* ---- Contact form: light card on navy ---- */
+.contact-section{ background:linear-gradient(160deg, var(--marine) 0%, var(--marine-2) 100%); }
+.contact-section form:not(.apply-form){
+  background:#fff; border-radius:14px; padding:28px; box-shadow:0 20px 50px rgba(0,0,0,.3);
+}
+.contact-section form:not(.apply-form) .field label{ color:var(--marine-2); }
+.contact-section form:not(.apply-form) .field input,
+.contact-section form:not(.apply-form) .field select,
+.contact-section form:not(.apply-form) .field textarea{
+  background:var(--paper); color:var(--ink); border:1px solid var(--sand); border-radius:8px;
+}
+.contact-section form:not(.apply-form) .field input:focus,
+.contact-section form:not(.apply-form) .field select:focus,
+.contact-section form:not(.apply-form) .field textarea:focus{ outline:2px solid var(--teal); border-color:var(--teal); }
+.contact-section form:not(.apply-form) .field input::placeholder,
+.contact-section form:not(.apply-form) .field textarea::placeholder{ color:#8A9AA3; }
+.contact-section form:not(.apply-form) .form-footnote{ color:var(--ink-soft); }
+.contact-section form:not(.apply-form) .btn{ width:100%; justify-content:center; font-size:1.05rem; }
+
+/* ---- Sticky mobile call bar (all pages) ---- */
+.mobile-callbar{ display:none; }
+@media (max-width:760px){
+  .mobile-callbar{
+    display:grid; grid-template-columns:1.4fr 1fr; gap:8px;
+    position:fixed; left:0; right:0; bottom:0; z-index:80;
+    padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+    background:rgba(255,255,255,.97); border-top:1px solid var(--sand);
+    box-shadow:0 -6px 20px rgba(16,53,72,.12);
+  }
+  .mobile-callbar .btn{ justify-content:center; padding:.8em .6em; font-size:.95rem; }
+  body{ padding-bottom:76px; }
+}
+.prose a.btn-marine, .prose a.btn-rust{ color:#fff; }
+.prose a.btn-outline{ color:var(--marine); }
+.prose a.btn-outline:hover{ color:#fff; }
+/* the sticky call bar carries the CTA on phones, so free the header for the logo */
+@media (max-width:480px){ .site-header .header-actions .btn-rust{ display:none; } }
