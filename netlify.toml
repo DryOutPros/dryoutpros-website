@@ -1,0 +1,218 @@
+[build]
+  publish = "."
+
+# ---------------------------------------------------------------
+# Force the bare apex domain to the canonical www host so search
+# engines never see the same content under two different hostnames
+# (all canonical/og:url tags point to www.thedryoutpros.com).
+# ---------------------------------------------------------------
+[[redirects]]
+  from = "https://thedryoutpros.com/*"
+  to = "https://www.thedryoutpros.com/:splat"
+  status = 301
+  force = true
+
+# ---------------------------------------------------------------
+# Preserve the legacy extensionless URLs that are already indexed
+# by Google from the previous Next.js site. 301 = permanent, so
+# ranking equity transfers to the new pages.
+# ---------------------------------------------------------------
+[[redirects]]
+  from = "/services"
+  to = "/services.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/about"
+  to = "/about.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/faq"
+  to = "/faq.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/contact"
+  to = "/contact.html"
+  status = 301
+  force = true
+
+# Legacy Next.js image handler -> new static images
+[[redirects]]
+  from = "/_next/image"
+  to = "/images/hero-fleet.jpg"
+  status = 301
+  force = true
+
+# Friendly extensionless aliases for the NEW pages, so links
+# shared as /board-up-tarping also resolve correctly.
+[[redirects]]
+  from = "/board-up-tarping"
+  to = "/board-up-tarping.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/commercial"
+  to = "/commercial.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/insurance-claims"
+  to = "/insurance-claims.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/government-contracting"
+  to = "/government-contracting.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/service-area"
+  to = "/service-area.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/ownership"
+  to = "/ownership.html"
+  status = 301
+  force = true
+
+# Extensionless aliases for pages added October 2026
+[[redirects]]
+  from = "/water-extraction"
+  to = "/water-extraction.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/structural-drying"
+  to = "/structural-drying.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/flooded-basement-cleanup"
+  to = "/flooded-basement-cleanup.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/burst-pipe-water-damage"
+  to = "/burst-pipe-water-damage.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/sewage-backup-cleanup"
+  to = "/sewage-backup-cleanup.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/water-damage-overland-park-ks"
+  to = "/water-damage-overland-park-ks.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/water-damage-olathe-ks"
+  to = "/water-damage-olathe-ks.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/water-damage-lenexa-ks"
+  to = "/water-damage-lenexa-ks.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/water-damage-shawnee-ks"
+  to = "/water-damage-shawnee-ks.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/water-damage-kansas-city-ks"
+  to = "/water-damage-kansas-city-ks.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/water-damage-lees-summit-mo"
+  to = "/water-damage-lees-summit-mo.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/water-damage-independence-mo"
+  to = "/water-damage-independence-mo.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/water-damage-liberty-mo"
+  to = "/water-damage-liberty-mo.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/careers"
+  to = "/careers.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/careers-water-mitigation-technician"
+  to = "/careers-water-mitigation-technician.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/careers-project-supervisor"
+  to = "/careers-project-supervisor.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/careers-restoration-labor"
+  to = "/careers-restoration-labor.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/careers-apply"
+  to = "/careers-apply.html"
+  status = 301
+  force = true
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
