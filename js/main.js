@@ -64,3 +64,8 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 });
+
+// Service area map: on phones, start the scrollable map centered on the metro
+document.querySelectorAll('.map-scroll').forEach(function (el) {
+  el.scrollLeft = Math.max(0, (el.scrollWidth - el.clientWidth) / 2);
+});

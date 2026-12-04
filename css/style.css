@@ -918,3 +918,33 @@ a.link-card:hover{ transform:translateY(-3px); }
 .more-work summary{ display:inline-block; cursor:pointer; font-family:var(--font-head); font-weight:700; color:var(--marine); background:#fff; border:1px solid var(--sand); border-radius:999px; padding:10px 20px; list-style:none; }
 .more-work summary::-webkit-details-marker{ display:none; }
 .more-work[open] summary{ margin-bottom:14px; }
+
+/* service area map */
+.map-wrap{ margin:0 auto 34px; max-width:980px; background:#fff; border:1px solid var(--sand); border-radius:var(--radius); box-shadow:var(--shadow-sm); overflow:hidden; }
+.area-map{ display:block; width:100%; height:auto; font-family:var(--font-body, "Public Sans", sans-serif); }
+.area-map .state{ font-family:var(--font-head); font-weight:800; font-size:30px; letter-spacing:.3em; fill:#C3D0D8; }
+.area-map .river{ font-size:15px; font-style:italic; fill:#4F8FA8; }
+.area-map .hwy text{ font-size:12px; font-weight:700; fill:#5B6B75; }
+.area-map .dot{ fill:#1F6F8B; stroke:#fff; stroke-width:2; }
+.area-map .dot-main{ fill:#0E2A3A; stroke:#fff; stroke-width:2.5; }
+.area-map .lbl{ font-size:15px; fill:#36505E; paint-order:stroke; stroke:#EEF4F7; stroke-width:4px; }
+.area-map .lbl-main{ font-size:18px; font-weight:700; fill:#0E2A3A; paint-order:stroke; stroke:#EEF4F7; stroke-width:5px; }
+.area-map a .lbl-main{ fill:#1F6F8B; text-decoration:underline; }
+.area-map a:hover .dot-main{ fill:#C9503A; }
+.area-map .lbl-hq{ font-family:var(--font-head); font-size:20px; font-weight:800; fill:#C9503A; paint-order:stroke; stroke:#fff; stroke-width:5px; }
+.area-map .lbl-sub{ font-size:14px; fill:#36505E; paint-order:stroke; stroke:#fff; stroke-width:4px; }
+.area-map .edge{ font-family:var(--font-head); font-size:16px; font-weight:700; fill:#0E2A3A; }
+.map-wrap figcaption{ padding:14px 18px; border-top:1px solid var(--sand); }
+.map-legend{ list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:8px 22px; font-size:.9rem; color:var(--ink-soft); }
+.map-legend li{ display:flex; align-items:center; gap:8px; }
+.lg{ display:inline-block; width:14px; height:14px; border-radius:50%; }
+.lg-hq{ background:#C9503A; } .lg-main{ background:#0E2A3A; } .lg-dot{ background:#1F6F8B; width:10px; height:10px; }
+.lg-cov{ background:rgba(201,80,58,.2); width:22px; border-radius:6px; }
+
+.map-wrap{ max-width:860px; }
+.map-hint{ display:none !important; }
+@media (max-width:640px){
+  .map-scroll{ overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  .map-scroll .area-map{ width:680px; max-width:none; }
+  .map-hint{ display:flex !important; font-weight:600; color:var(--marine); }
+}
