@@ -124,6 +124,12 @@
   force = true
 
 [[redirects]]
+  from = "/mold-remediation"
+  to = "/mold-remediation.html"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/water-damage-overland-park-ks"
   to = "/water-damage-overland-park-ks.html"
   status = 301
