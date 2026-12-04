@@ -177,6 +177,43 @@
   status = 301
   force = true
 
+# Extensionless aliases for city pages added December 2026
+[[redirects]]
+  from = "/water-damage-leawood-ks"
+  to = "/water-damage-leawood-ks.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/water-damage-prairie-village-ks"
+  to = "/water-damage-prairie-village-ks.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/water-damage-blue-springs-mo"
+  to = "/water-damage-blue-springs-mo.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/water-damage-raytown-mo"
+  to = "/water-damage-raytown-mo.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/water-damage-belton-mo"
+  to = "/water-damage-belton-mo.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/water-damage-parkville-mo"
+  to = "/water-damage-parkville-mo.html"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/careers"
   to = "/careers.html"
