@@ -118,6 +118,12 @@
   force = true
 
 [[redirects]]
+  from = "/fire-damage-mitigation"
+  to = "/fire-damage-mitigation.html"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/water-damage-overland-park-ks"
   to = "/water-damage-overland-park-ks.html"
   status = 301

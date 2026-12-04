@@ -907,3 +907,9 @@ a.link-card:hover{ transform:translateY(-3px); }
 .job{ margin:0; background:#fff; border:1px solid var(--sand); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow-sm); }
 .job img{ width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; }
 .job figcaption{ padding:10px 12px 12px; font-size:.84rem; color:var(--ink-soft); line-height:1.4; }
+
+/* fire page: two-photo grid; card links */
+.job-grid.job-grid-2{ grid-template-columns:repeat(2,minmax(0,1fr)); max-width:980px; }
+@media (max-width:640px){ .job-grid.job-grid-2{ grid-template-columns:1fr; } }
+.card h3 a{ color:inherit; text-decoration:none; }
+.card h3 a:hover{ text-decoration:underline; }
