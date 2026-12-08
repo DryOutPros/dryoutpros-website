@@ -177,6 +177,25 @@
   status = 301
   force = true
 
+# Extensionless aliases for leak cause pages added December 2026
+[[redirects]]
+  from = "/roof-leak-water-damage"
+  to = "/roof-leak-water-damage.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/plumbing-leak-water-damage"
+  to = "/plumbing-leak-water-damage.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/appliance-leak-water-damage"
+  to = "/appliance-leak-water-damage.html"
+  status = 301
+  force = true
+
 # Extensionless aliases for city pages added December 2026
 [[redirects]]
   from = "/water-damage-leawood-ks"
