@@ -177,6 +177,19 @@
   status = 301
   force = true
 
+# Water emergency help page
+[[redirects]]
+  from = "/water-emergency-what-to-do"
+  to = "/water-emergency-what-to-do.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/water-emergency"
+  to = "/water-emergency-what-to-do.html"
+  status = 301
+  force = true
+
 # Extensionless aliases for leak cause pages added December 2026
 [[redirects]]
   from = "/roof-leak-water-damage"
